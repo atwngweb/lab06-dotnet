@@ -1,0 +1,73 @@
+@model MiniBookstoreCatalogMVC.ViewModels.BookCreateViewModel
+
+@{
+    ViewData["Title"] = "Thêm Sách Mới";
+}
+
+<h2>➕ Thêm Sách Mới</h2>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="bs-form-card">
+            <form asp-controller="Books" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="BookCode" class="form-label"></label>
+                        <input asp-for="BookCode" class="form-control" placeholder="VD: BK011" />
+                        <span asp-validation-for="BookCode" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ISBN" class="form-label"></label>
+                        <input asp-for="ISBN" class="form-control" placeholder="ISBN" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" placeholder="Tên cuốn sách" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Author" class="form-label"></label>
+                        <input asp-for="Author" class="form-control" placeholder="Tên tác giả" />
+                        <span asp-validation-for="Author" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="GenreId" class="form-label">Thể loại</label>
+                        <select asp-for="GenreId" asp-items="Model.GenreOptions" class="form-select">
+                            <option value="">-- Chọn thể loại --</option>
+                        </select>
+                        <span asp-validation-for="GenreId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="PublisherId" class="form-label">Nhà xuất bản</label>
+                        <select asp-for="PublisherId" asp-items="Model.PublisherOptions" class="form-select">
+                            <option value="">-- Chọn nhà xuất bản --</option>
+                        </select>
+                        <span asp-validation-for="PublisherId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Price" class="form-label"></label>
+                        <input asp-for="Price" class="form-control" type="number" min="1" />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="QuantityInStock" class="form-label">Tồn kho</label>
+                        <input asp-for="QuantityInStock" class="form-control" type="number" min="0" />
+                        <span asp-validation-for="QuantityInStock" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="PublishedYear" class="form-label">Năm XB</label>
+                        <input asp-for="PublishedYear" class="form-control" type="number" />
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-bs-primary">💾 Thêm sách</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">← Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

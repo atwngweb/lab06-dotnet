@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Không đủ quyền truy cập";
+    Layout = "_Layout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="bs-form-card">
+            <h1 class="display-4">🚫</h1>
+            <h2>Không đủ quyền truy cập</h2>
+            <p class="text-muted">
+                Tài khoản của bạn không có quyền xem trang này. Nếu bạn cho rằng đây là nhầm lẫn,
+                vui lòng liên hệ quản trị viên.
+            </p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-bs-primary">← Về trang chủ</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,138 @@
+@model MiniBookstoreCatalogMVC.ViewModels.BookDetailViewModel
+
+@{
+    ViewData["Title"] = "Chi Tiết: " + Model.Title;
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Books" asp-action="Index">Sách</a>
+            </li>
+            <li class="breadcrumb-item active">@Model.Title</li>
+        </ol>
+    </nav>
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h3>📖 @Model.Title (@Model.BookCode)</h3>
+        </div>
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    ✅ @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    ⚠ @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                    {
+                        <img src="@Model.CoverImageUrl" alt="Ảnh bìa @Model.Title" class="img-fluid rounded shadow-sm" />
+                    }
+                    else
+                    {
+                        <div class="border rounded d-flex align-items-center justify-content-center text-muted"
+                             style="height:180px;">Chưa có ảnh bìa</div>
+                    }
+
+                    @if (Context.User.IsInRole("Admin"))
+                    {
+                        <form asp-controller="Books" asp-action="UploadCover" asp-route-id="@Model.Id"
+                              method="post" enctype="multipart/form-data" class="mt-2">
+                            <input type="file" name="coverFile" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm mb-2" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary w-100">📤 Tải ảnh bìa</button>
+                        </form>
+                    }
+                </div>
+                <div class="col-md-9">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4">ISBN</dt>
+                                <dd class="col-sm-8">@Model.ISBN</dd>
+
+                                <dt class="col-sm-4">Tác giả</dt>
+                                <dd class="col-sm-8">@Model.Author</dd>
+
+                                <dt class="col-sm-4">Thể loại</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-secondary">@Model.GenreName</span>
+                                </dd>
+
+                                <dt class="col-sm-4">Giá</dt>
+                                <dd class="col-sm-8">
+                                    <strong class="text-primary">
+                                        @Model.Price.ToString("N0") ₫
+                                    </strong>
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4">Nhà XB</dt>
+                                <dd class="col-sm-8">@Model.PublisherName</dd>
+
+                                <dt class="col-sm-4">Năm XB</dt>
+                                <dd class="col-sm-8">@Model.PublishedYear</dd>
+
+                                <dt class="col-sm-4">Tồn kho</dt>
+                                <dd class="col-sm-8">@Model.QuantityInStock quyển</dd>
+
+                                <dt class="col-sm-4">Trạng thái</dt>
+                                <dd class="col-sm-8">
+                                    @if (Model.QuantityInStock == 0)
+                                    {
+                                        <span class="badge bg-danger fs-6">❌ Out Of Stock</span>
+                                    }
+                                    else if (Model.IsLowStock)
+                                    {
+                                        <span class="badge bg-warning text-dark fs-6">⚠ Low Stock</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success fs-6">✅ In Stock</span>
+                                    }
+                                </dd>
+
+                                <dt class="col-sm-4">Cập nhật</dt>
+                                <dd class="col-sm-8">
+                                    @Model.LastUpdated.ToString("dd/MM/yyyy")
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Index" class="btn btn-secondary">← Quay lại</a>
+            @if (Context.User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-bs-primary">✏️ Sửa</a>
+            }
+            @if (Context.User.IsInRole("Admin") || Context.User.IsInRole("Staff"))
+            {
+                <a asp-action="AdjustStock" asp-route-id="@Model.Id" class="btn btn-outline-primary">📦 Điều chỉnh tồn kho</a>
+            }
+            @if (Context.User.IsInRole("Admin"))
+            {
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">🗑️ Xóa</a>
+            }
+            <a asp-action="Stats" class="btn btn-success">📊 Thống kê</a>
+        </div>
+    </div>
+</div>

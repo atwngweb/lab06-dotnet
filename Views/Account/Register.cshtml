@@ -1,0 +1,50 @@
+@model MiniBookstoreCatalogMVC.ViewModels.AccountRegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký";
+    Layout = "_Layout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="bs-form-card">
+            <h2 class="mb-3">📝 Đăng ký tài khoản</h2>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <p class="text-muted small">Tài khoản mới mặc định thuộc role <strong>User</strong> (chỉ xem, không quản trị).</p>
+
+                <button type="submit" class="btn btn-bs-primary w-100">Đăng ký</button>
+            </form>
+
+            <p class="text-muted small mt-3 mb-0">
+                Đã có tài khoản? <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+            </p>
+        </div>
+    </div>
+</div>

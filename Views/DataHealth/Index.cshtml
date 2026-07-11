@@ -1,0 +1,78 @@
+@model MiniBookstoreCatalogMVC.ViewModels.DataHealthViewModel
+
+@{
+    ViewData["Title"] = "Data Health";
+}
+
+<h2>🩺 Data Health</h2>
+<p class="text-muted">Trang chẩn đoán hạ tầng: kết nối DB, migration, cấu hình Options Pattern.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Database Connected</h5>
+                @if (Model.DatabaseConnected)
+                {
+                    <span class="badge bg-success fs-6">✅ Kết nối thành công</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger fs-6">❌ Không kết nối được</span>
+                }
+                <p class="mt-2 mb-0">Current Db: <strong>@Model.CurrentDatabase</strong></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Migration</h5>
+                <p class="mb-1">Đã áp dụng: <strong>@Model.AppliedMigrationsCount</strong></p>
+                <p class="mb-0">Đang chờ (pending): <strong>@Model.PendingMigrations.Count</strong></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Seed / Tracking / Transaction</h5>
+                <p class="mb-1">EnableSeedData: <strong>@Model.EnableSeedData</strong></p>
+                <p class="mb-1">Tracking: List/Book/Sale Edit, Stock Update, Sale Transaction</p>
+                <p class="mb-0">NoTracking: Book List, Genre Report, Sale History</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Danh sách Migration đã áp dụng</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var m in Model.AppliedMigrations)
+                {
+                    <li class="list-group-item">@m</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">App Settings (Options Pattern)</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">ApplicationName: @Model.ApplicationName</li>
+                <li class="list-group-item">SupportEmail: @Model.SupportEmail</li>
+                <li class="list-group-item">LowStockThreshold: @Model.LowStockThreshold</li>
+                <li class="list-group-item">EnableSeedData: @Model.EnableSeedData</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>@Model.TotalBooks</h3><p>Books</p></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>@Model.TotalGenres</h3><p>Genres</p></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>@Model.TotalPublishers</h3><p>Publishers</p></div></div></div>
+    <div class="col-md-3"><div class="card text-center"><div class="card-body"><h3>@Model.TotalSales</h3><p>Sales</p></div></div></div>
+</div>

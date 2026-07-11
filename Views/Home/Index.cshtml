@@ -1,0 +1,122 @@
+﻿@model MiniBookstoreCatalogMVC.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Trang Chủ - Mini Bookstore";
+    // @{ } dùng để viết code C# thuần trong View
+}
+
+<div class="container mt-4">
+    <div class="jumbotron bg-primary text-white p-5 rounded">
+        <h1 class="display-4">📚 Mini Bookstore Catalog</h1>
+        <p class="lead">Hệ thống quản lý danh mục sách đơn giản, dễ dùng.</p>
+        <hr class="my-4">
+        <p>Xem danh sách sách, thông tin chi tiết và thống kê kho hàng.</p>
+        <!-- asp-controller / asp-action: Tag Helper tạo URL tự động -->
+        <a class="btn btn-light btn-lg"
+           asp-controller="Books" asp-action="Index">
+           📖 Xem danh sách sách
+        </a>
+    </div>
+
+    @* Lab05: Dashboard tổng quan - Book, soft-delete, log observability *@
+    <div class="row mt-4 g-3">
+        <div class="col-md-3 col-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="text-muted small">Tổng số sách</div>
+                    <div class="fs-3 fw-bold">@Model.TotalBooks</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="text-muted small">Đang hoạt động</div>
+                    <div class="fs-3 fw-bold text-success">@Model.ActiveBooks</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="text-muted small">Đã xóa mềm</div>
+                    <div class="fs-3 fw-bold text-danger">@Model.DeletedBooks</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="text-muted small">Log hôm nay</div>
+                    <div class="fs-3 fw-bold text-secondary">@Model.LogLinesToday</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.SecurityStats != null)
+    {
+        @* Feature 3 (Câu 2): chỉ render khi HomeController đã tính SecurityStats (tức người xem
+           là Admin) - Staff/User sẽ có Model.SecurityStats == null nên khối này không hiện ra. *@
+        <h5 class="mt-4">🛡️ Security Dashboard (hôm nay)</h5>
+        <div class="row g-3">
+            <div class="col-md-4 col-6">
+                <div class="card text-center border-danger">
+                    <div class="card-body">
+                        <div class="text-muted small">🚫 AccessDenied hôm nay</div>
+                        <div class="fs-3 fw-bold text-danger">@Model.SecurityStats.AccessDeniedTodayCount</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="card text-center border-warning">
+                    <div class="card-body">
+                        <div class="text-muted small">⚡ Thao tác nhạy cảm hôm nay</div>
+                        <div class="fs-3 fw-bold text-warning">@Model.SecurityStats.SensitiveActionsTodayCount</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="card text-center border-secondary">
+                    <div class="card-body">
+                        <div class="text-muted small">📤 Upload ảnh bị từ chối hôm nay</div>
+                        <div class="fs-3 fw-bold text-secondary">@Model.SecurityStats.RejectedUploadsTodayCount</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a asp-controller="AuditLogs" asp-action="Index" class="btn btn-sm btn-outline-primary mt-2">📜 Xem chi tiết Audit Logs</a>
+    }
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">📋 Danh sách sách</h5>
+                    <p class="card-text">Xem toàn bộ catalog với trạng thái tồn kho.</p>
+                    <a asp-controller="Books" asp-action="Index"
+                       class="btn btn-primary">Xem ngay</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">📊 Thống kê kho</h5>
+                    <p class="card-text">Tổng quan tồn kho, hết hàng, sắp hết.</p>
+                    <a asp-controller="Books" asp-action="Stats"
+                       class="btn btn-success">Xem thống kê</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">🔗 Book JSON API</h5>
+                    <p class="card-text">Xem dữ liệu sách dạng JSON (demo API).</p>
+                    <a asp-controller="Books" asp-action="BookJson"
+                       class="btn btn-secondary">Xem JSON</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@model List<MiniBookstoreCatalogMVC.ViewModels.GenreViewModel>
+
+@{
+    ViewData["Title"] = "Báo Cáo Thể Loại";
+}
+
+<h2>🏷 Báo Cáo Thể Loại (Genre Report)</h2>
+<p class="text-muted">Màn hình này đọc dữ liệu bằng <code>AsNoTracking</code> vì chỉ hiển thị, không chỉnh sửa.</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Thể loại</th>
+            <th>Mô tả</th>
+            <th>Số đầu sách</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td>@g.Name</td>
+                <td>@g.Description</td>
+                <td><span class="badge bg-secondary">@g.BookCount</span></td>
+            </tr>
+        }
+    </tbody>
+</table>

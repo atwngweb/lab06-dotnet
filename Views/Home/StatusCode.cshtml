@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Lỗi";
+    var code = ViewData["Code"] as int? ?? 0;
+    var message = code switch
+    {
+        404 => "Trang bạn tìm không tồn tại.",
+        403 => "Bạn không có quyền truy cập trang này.",
+        _ => "Đã xảy ra lỗi khi xử lý yêu cầu của bạn."
+    };
+}
+
+<div class="container mt-5 text-center">
+    <h1 class="display-3 text-danger">@code</h1>
+    <p class="lead">@message</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-bs-primary mt-3">← Về trang chủ</a>
+</div>

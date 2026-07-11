@@ -1,0 +1,51 @@
+@model MiniBookstoreCatalogMVC.ViewModels.SaleCreateViewModel
+
+@{
+    ViewData["Title"] = "Tạo Đơn Bán Sách";
+}
+
+<h2>🧾 Tạo Đơn Bán Sách</h2>
+<p class="text-muted">
+    Flow: Create Sale → Create SaleItem → Decrease QuantityInStock → Commit.
+    Nếu tồn kho không đủ, toàn bộ thao tác sẽ Rollback.
+</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="bs-form-card">
+    <form asp-controller="Sales" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Khách hàng</label>
+                <input asp-for="CustomerName" class="form-control" placeholder="(tuỳ chọn)" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="BookId" class="form-label">Sách</label>
+                <select asp-for="BookId" asp-items="Model.BookOptions" class="form-select">
+                    <option value="">-- Chọn sách --</option>
+                </select>
+                <span asp-validation-for="BookId" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" class="form-control" type="number" min="1" />
+                <span asp-validation-for="Quantity" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-bs-primary">💳 Tạo đơn bán</button>
+            <a asp-action="History" class="btn btn-outline-secondary">📜 Lịch sử bán hàng</a>
+        </div>
+    </form>
+</div>

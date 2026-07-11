@@ -1,0 +1,49 @@
+@model MiniBookstoreCatalogMVC.ViewModels.BookAdjustStockViewModel
+
+@{
+    ViewData["Title"] = "Điều Chỉnh Tồn Kho - " + Model.Title;
+}
+
+<h2>📦 Điều Chỉnh Tồn Kho</h2>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="bs-form-card">
+            <p class="mb-1"><strong>Sách:</strong> @Model.BookCode - @Model.Title</p>
+            <p class="mb-3">
+                <strong>Tồn kho hiện tại:</strong>
+                <span class="badge bg-secondary">@Model.CurrentQuantityInStock</span>
+            </p>
+
+            <form asp-controller="Books" asp-action="AdjustStock" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                @* Lab05: chỉ nhận AdjustmentAmount + RowVersion, không cho sửa field nào khác *@
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="BookCode" />
+                <input type="hidden" asp-for="Title" />
+                <input type="hidden" asp-for="CurrentQuantityInStock" />
+                <input type="hidden" asp-for="RowVersion" />
+
+                <div class="mb-3">
+                    <label asp-for="AdjustmentAmount" class="form-label"></label>
+                    <input asp-for="AdjustmentAmount" class="form-control" type="number"
+                           placeholder="VD: +10 (nhập kho) hoặc -5 (xuất kho)" />
+                    <span asp-validation-for="AdjustmentAmount" class="text-danger small"></span>
+                    <div class="form-text">Kết quả sau điều chỉnh không được nhỏ hơn 0.</div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-bs-primary">💾 Áp dụng</button>
+                    <a asp-action="Detail" asp-route-id="@Model.Id" class="btn btn-outline-secondary">← Quay lại</a>
+                </div>
+            </form>
+
+            <p class="text-muted small mt-3">
+                Mẹo kiểm thử RowVersion: mở trang này ở 2 tab, điều chỉnh và lưu ở tab 1 trước,
+                sau đó lưu ở tab 2 (đang mang RowVersion cũ) để thấy lỗi xung đột concurrency.
+            </p>
+        </div>
+    </div>
+</div>

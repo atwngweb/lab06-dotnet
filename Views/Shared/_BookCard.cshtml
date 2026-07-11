@@ -1,0 +1,43 @@
+@* Strongly typed Partial View *@
+@model MiniBookstoreCatalogMVC.ViewModels.BookListItemViewModel
+
+<div class="book-card">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+        <span class="book-code">@Model.BookCode</span>
+        @{
+            var badgeClass = Model.IsOutOfStock ? "badge-outofstock"
+                : Model.IsLowStock ? "badge-lowstock"
+                : "badge-instock";
+            var badgeText = Model.IsOutOfStock ? "Hết hàng"
+                : Model.IsLowStock ? "Sắp hết"
+                : "Còn hàng";
+        }
+        <span class="@badgeClass">@badgeText</span>
+    </div>
+
+    <h5 class="book-title mb-1">@Model.Title</h5>
+    <p class="book-author mb-1">✍ @Model.Author</p>
+    <p class="text-muted mb-2" style="font-size:0.83rem;">
+        🏷 @Model.GenreName &nbsp;|&nbsp; 🏢 @Model.PublisherName
+    </p>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <div>
+            <div class="book-price">@Model.Price.ToString("N0") ₫</div>
+            <div style="font-size:0.82rem; color:#666;">
+                Tồn: <strong>@Model.QuantityInStock</strong> quyển
+            </div>
+        </div>
+        <div class="d-flex gap-1">
+            <a asp-controller="Books" asp-action="Detail" asp-route-id="@Model.Id"
+               class="btn btn-sm btn-bs-primary">👁 Chi tiết</a>
+            @if (Context.User.IsInRole("Admin"))
+            {
+                <a asp-controller="Books" asp-action="Edit" asp-route-id="@Model.Id"
+                   class="btn btn-sm btn-outline-secondary">✏️</a>
+                <a asp-controller="Books" asp-action="Delete" asp-route-id="@Model.Id"
+                   class="btn btn-sm btn-outline-danger">🗑️</a>
+            }
+        </div>
+    </div>
+</div>

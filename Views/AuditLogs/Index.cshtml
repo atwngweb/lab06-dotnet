@@ -1,0 +1,113 @@
+@model MiniBookstoreCatalogMVC.ViewModels.AuditLogSearchViewModel
+
+@{
+    ViewData["Title"] = "Audit Logs";
+    bool hasAnyFilter = !string.IsNullOrWhiteSpace(Model.UserName)
+        || !string.IsNullOrWhiteSpace(Model.ActionType)
+        || !string.IsNullOrWhiteSpace(Model.Result)
+        || Model.FromDate.HasValue
+        || Model.ToDate.HasValue;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>📜 Audit Logs</h2>
+    <span class="badge bg-secondary fs-6">@Model.Results.Count dòng</span>
+</div>
+
+<p class="text-muted small">
+    Nguồn dữ liệu: bảng <code>AuditLogs</code> trong SQL Server. Tối đa 200 dòng mới nhất khớp điều kiện lọc.
+    Trang này chỉ Admin xem được.
+</p>
+
+@* Feature 3 (Câu 2): Form lọc - GET, dùng Tag Helper asp-for nên giá trị được Razor tự
+   HTML-encode khi hiển thị lại (chống XSS khi UserName có ký tự đặc biệt). *@
+<div class="bs-form-card mb-3">
+    <form asp-controller="AuditLogs" asp-action="Index" method="get" class="row g-2 align-items-end">
+        <div class="col-md-2">
+            <label asp-for="UserName" class="form-label small">Người dùng</label>
+            <input asp-for="UserName" class="form-control form-control-sm" placeholder="email..." />
+        </div>
+        <div class="col-md-2">
+            <label asp-for="ActionType" class="form-label small">Hành động</label>
+            <select asp-for="ActionType" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                @foreach (var a in Model.ActionOptions)
+                {
+                    <option value="@a">@a</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Result" class="form-label small">Kết quả</label>
+            <select asp-for="Result" class="form-select form-select-sm">
+                <option value="">-- Tất cả --</option>
+                <option value="Success">Success</option>
+                <option value="Failed">Failed</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="FromDate" class="form-label small">Từ ngày</label>
+            <input asp-for="FromDate" type="date" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2">
+            <label asp-for="ToDate" class="form-label small">Đến ngày</label>
+            <input asp-for="ToDate" type="date" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2 d-flex gap-1">
+            <button type="submit" class="btn btn-sm btn-bs-primary w-100">🔍 Lọc</button>
+            <a asp-controller="AuditLogs" asp-action="Index" class="btn btn-sm btn-outline-secondary">Xóa lọc</a>
+        </div>
+    </form>
+</div>
+
+@if (!Model.Results.Any())
+{
+    @* Feature 3 (Câu 2): phân biệt rõ 2 trường hợp - chưa có log nào trong hệ thống,
+       hay có log nhưng không khớp điều kiện lọc hiện tại. *@
+    if (hasAnyFilter)
+    {
+        <div class="alert alert-info">
+            🔍 Không tìm thấy Audit Log nào khớp với điều kiện lọc hiện tại.
+            Thử nới điều kiện hoặc bấm "Xóa lọc".
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">Chưa có audit log nào trong hệ thống.</p>
+    }
+}
+else
+{
+    <div class="table-responsive bs-form-card">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Thời gian (UTC)</th>
+                    <th>Hành động</th>
+                    <th>Đối tượng</th>
+                    <th>Người dùng</th>
+                    <th>IP</th>
+                    <th>Kết quả</th>
+                    <th>Ghi chú</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in Model.Results)
+                {
+                    var badgeClass = entry.Result == "Success" ? "bg-success" : "bg-danger";
+                    <tr>
+                        <td class="small">@entry.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        <td><strong>@entry.Action</strong></td>
+                        <td class="small">@entry.EntityName @(!string.IsNullOrEmpty(entry.EntityId) ? $"#{entry.EntityId}" : "")</td>
+                        <td class="small">@entry.UserName</td>
+                        <td class="small">@entry.IpAddress</td>
+                        <td><span class="badge @badgeClass">@entry.Result</span></td>
+                        <td class="small text-muted">@entry.Note</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary mt-3">← Về trang chủ</a>

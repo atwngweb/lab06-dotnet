@@ -1,0 +1,43 @@
+@model List<MiniBookstoreCatalogMVC.ViewModels.SaleHistoryViewModel>
+
+@{
+    ViewData["Title"] = "Lịch Sử Bán Hàng";
+}
+
+<h2>📜 Lịch Sử Bán Hàng</h2>
+<p class="text-muted">Màn hình chỉ đọc dữ liệu → dùng <code>AsNoTracking</code>.</p>
+
+<a asp-action="Create" class="btn btn-bs-primary mb-3">➕ Tạo đơn bán mới</a>
+
+@foreach (var sale in Model)
+{
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between">
+            <span>Đơn #@sale.SaleId — @sale.SaleDate.ToString("dd/MM/yyyy HH:mm") — @sale.CustomerName</span>
+            <strong>@sale.TotalAmount.ToString("N0") ₫</strong>
+        </div>
+        <div class="card-body p-0">
+            <table class="table mb-0">
+                <thead>
+                    <tr><th>Sách</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in sale.Items)
+                    {
+                        <tr>
+                            <td>@item.BookTitle</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.UnitPrice.ToString("N0") ₫</td>
+                            <td>@item.LineTotal.ToString("N0") ₫</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Chưa có đơn bán nào.</div>
+}

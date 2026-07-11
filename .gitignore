@@ -1,0 +1,15 @@
+## .NET
+bin/
+obj/
+
+## Lab05: Serilog log files (runtime, không commit)
+logs/
+
+## Rider / VS
+.vs/
+.idea/
+*.user
+
+## Local DB files (nếu dùng LocalDB mdf/ldf thay vì Server instance)
+*.mdf
+*.ldf

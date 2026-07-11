@@ -1,0 +1,55 @@
+@model MiniBookstoreCatalogMVC.ViewModels.BookFilterViewModel
+
+@{
+    ViewData["Title"] = "Lọc Sách";
+}
+
+<h2>🧰 Lọc Sách Nâng Cao</h2>
+
+<div class="bs-form-card mb-4">
+    <form method="get" asp-controller="Books" asp-action="Filter">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label asp-for="GenreId" class="form-label">Thể loại</label>
+                <select asp-for="GenreId" asp-items="Model.GenreOptions" class="form-select">
+                    <option value="">-- Tất cả --</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="PublisherId" class="form-label">Nhà xuất bản</label>
+                <select asp-for="PublisherId" asp-items="Model.PublisherOptions" class="form-select">
+                    <option value="">-- Tất cả --</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="MinPrice" class="form-label">Giá từ</label>
+                <input asp-for="MinPrice" class="form-control" type="number" min="0" />
+            </div>
+            <div class="col-md-2">
+                <label asp-for="MaxPrice" class="form-label">Giá đến</label>
+                <input asp-for="MaxPrice" class="form-control" type="number" min="0" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-bs-primary w-100">Lọc</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p>Tìm thấy <strong>@Model.Results.Count</strong> kết quả (truy vấn qua Repository.FilterAsync -&gt; AsNoTracking).</p>
+
+@if (!Model.Results.Any())
+{
+    <div class="alert alert-warning">Không có sách phù hợp điều kiện lọc.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var book in Model.Results)
+        {
+            <div class="col">
+                <partial name="_BookCard" model="book" />
+            </div>
+        }
+    </div>
+}

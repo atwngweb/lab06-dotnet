@@ -1,0 +1,59 @@
+@model MiniBookstoreCatalogMVC.ViewModels.SearchBookViewModel
+
+@{
+    ViewData["Title"] = "Tìm Kiếm Sách";
+}
+
+<h2>🔍 Tìm Kiếm Sách</h2>
+
+@* method="get": kết quả tìm kiếm xuất hiện trên URL, có thể bookmark *@
+<div class="bs-form-card mb-4">
+    <form method="get" asp-controller="Books" asp-action="Search">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="Keyword" class="form-label">Từ khóa</label>
+                <input asp-for="Keyword" class="form-control"
+                       placeholder="Tên sách, tác giả, mã sách..." />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="GenreId" class="form-label">Thể loại</label>
+                <select asp-for="GenreId" asp-items="Model.GenreOptions" class="form-select">
+                    <option value="">-- Tất cả --</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="MinPrice" class="form-label">Giá từ (₫)</label>
+                <input asp-for="MinPrice" class="form-control" type="number" min="0" />
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-bs-primary w-100">Tìm</button>
+            </div>
+        </div>
+        @* Feature 1: điều kiện thứ 2 - lọc theo tình trạng tồn kho, kết hợp AND với keyword *@
+        <div class="row g-3 mt-1">
+            <div class="col-md-4">
+                <label asp-for="StockStatus" class="form-label">Tình trạng tồn kho</label>
+                <select asp-for="StockStatus" asp-items="Model.StockStatusOptions" class="form-select"></select>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (Model.Results != null)
+{
+    <p>Tìm thấy <strong>@Model.Results.Count</strong> kết quả.</p>
+    @if (!Model.Results.Any())
+    {
+        <div class="alert alert-warning">Không tìm thấy sách phù hợp.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var book in Model.Results) {
+                <div class="col">
+                    <partial name="_BookCard" model="book" />
+                </div>
+            }
+        </div>
+    }
+}

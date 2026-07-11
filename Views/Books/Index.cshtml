@@ -1,0 +1,28 @@
+@model List<MiniBookstoreCatalogMVC.ViewModels.BookListItemViewModel>
+
+@{
+    ViewData["Title"] = "Danh Sách Sách";
+}
+
+@* Hiển thị TempData từ Create POST *@
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>✅</strong> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📚 Danh Sách Sách</h2>
+    <span class="badge bg-secondary fs-6">@Model.Count cuốn</span>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var book in Model) {
+        <div class="col">
+            @* Dùng Partial Tag Helper — strongly typed *@
+            <partial name="_BookCard" model="book" />
+        </div>
+    }
+</div>
